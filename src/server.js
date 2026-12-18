@@ -1,4 +1,5 @@
 const http = require("http");
+const { sendJson } = require("./utils");
 
 const PORT = process.env.PORT || 3000;
 
@@ -14,10 +15,7 @@ const server = http.createServer((req, res) => {
     );
   });
 
-  res.writeHead(404, { "Content-Type": "application/json; charset=utf-8" });
-  res.end(
-    JSON.stringify({ error: { status: 404, message: "Route not found" } })
-  );
+  sendJson(res, 404, { error: { status: 404, message: "Route not found" } });
 });
 
 server.listen(PORT, () => {
