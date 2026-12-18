@@ -1,5 +1,6 @@
 const http = require("http");
 const { sendJson } = require("./utils");
+const { findRoute } = require("./router");
 
 const PORT = process.env.PORT || 3000;
 
@@ -15,7 +16,25 @@ const server = http.createServer((req, res) => {
     );
   });
 
-  sendJson(res, 404, { error: { status: 404, message: "Route not found" } });
+  const url = new URL(req.url, "http://localhost");
+  const route = findRoute(req.method, url.pathname);
+
+  if (!route) {
+    return sendJson(res, 404, {
+      error: { status: 404, message: "Route not found" },
+    });
+  }
+
+  if (route.allowed) {
+    return sendJson(
+      res,
+      405,
+      { error: { status: 405, message: "Method not allowed" } },
+      { Allow: route.allowed.join(", ") }
+    );
+  }
+
+  route.handler(req, res);
 });
 
 server.listen(PORT, () => {
