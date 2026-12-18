@@ -2,20 +2,9 @@
   "name": "back-end_assignment1_kaidar_demezhan",
   "version": "1.0.0",
   "description": "",
-  "main": "practice.js",
+  "main": "src/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/KaiDmj/Assignment1-Kaidar.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/KaiDmj/Assignment1-Kaidar/issues"
-  },
-  "homepage": "https://github.com/KaiDmj/Assignment1-Kaidar#readme"
+  "start": "node src/server.js",
+  "dev": "node --watch src/server.js"
+  }
 }
