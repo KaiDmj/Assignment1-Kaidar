@@ -4,8 +4,8 @@ const { validateMovie } = require("./validate");
 const { HttpError, sendJson, sendNoContent, parseBody } = require("./utils");
 
 const STUDENT = {
-  fullName: "YOUR FULL NAME",
-  group: "YOUR GROUP",
+  fullName: "Kaidar Demezhan",
+  group: "SE-2533",
   variant: 2,
 };
 
