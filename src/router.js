@@ -1,15 +1,22 @@
 const handlers = require("./handlers");
 
-const routes = [{ path: "/", methods: { GET: handlers.info } }];
+const routes = [
+  { pattern: /^\/$/, methods: { GET: handlers.info } },
+  { pattern: /^\/api\/movies$/, methods: { GET: handlers.list } },
+  { pattern: /^\/api\/movies\/([^/]+)$/, methods: { GET: handlers.getOne } },
+];
 
 function findRoute(method, pathname) {
-  const route = routes.find((item) => item.path === pathname);
-  if (!route) return null;
+  for (const route of routes) {
+    const match = pathname.match(route.pattern);
+    if (!match) continue;
 
-  const handler = route.methods[method];
-  if (!handler) return { allowed: Object.keys(route.methods) };
+    const handler = route.methods[method];
+    if (!handler) return { allowed: Object.keys(route.methods) };
 
-  return { handler };
+    return { handler, id: match[1] };
+  }
+  return null;
 }
 
 module.exports = { findRoute };
