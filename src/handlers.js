@@ -4,10 +4,16 @@ const { validateMovie } = require("./validate");
 const { HttpError, sendJson, parseBody } = require("./utils");
 
 const STUDENT = {
-  fullName: "YOUR FULL NAME",
-  group: "YOUR GROUP",
+  fullName: "Kaidar Demeazhan",
+  group: "SE-2533",
   variant: 2,
 };
+
+function throwIfInvalid(errors) {
+  if (errors.length > 0) {
+    throw new HttpError(400, "Validation failed", errors);
+  }
+}
 
 function info(req, res) {
   sendJson(res, 200, {
@@ -46,9 +52,7 @@ async function getOne(req, res, { id }) {
   const movie = movies.find((item) => item.id === id);
 
   if (!movie) {
-    return sendJson(res, 404, {
-      error: { status: 404, message: "Movie not found" },
-    });
+    throw new HttpError(404, "Movie not found");
   }
 
   sendJson(res, 200, { data: movie });
@@ -57,10 +61,7 @@ async function getOne(req, res, { id }) {
 async function create(req, res) {
   const body = await parseBody(req);
   const { errors, data } = validateMovie(body);
-
-  if (errors.length > 0) {
-    throw new HttpError(400, "Validation failed", errors);
-  }
+  throwIfInvalid(errors);
 
   const now = new Date().toISOString();
   const movie = {
@@ -77,4 +78,48 @@ async function create(req, res) {
   sendJson(res, 201, { data: movie }, { Location: `/api/movies/${movie.id}` });
 }
 
-module.exports = { info, list, getOne, create };
+async function replace(req, res, { id }) {
+  const movies = await storage.readAll();
+  const index = movies.findIndex((item) => item.id === id);
+  if (index === -1) {
+    throw new HttpError(404, "Movie not found");
+  }
+
+  const body = await parseBody(req);
+  const { errors, data } = validateMovie(body);
+  throwIfInvalid(errors);
+
+  const old = movies[index];
+  movies[index] = {
+    id: old.id,
+    ...data,
+    createdAt: old.createdAt,
+    updatedAt: new Date().toISOString(),
+  };
+  await storage.writeAll(movies);
+
+  sendJson(res, 200, { data: movies[index] });
+}
+
+async function update(req, res, { id }) {
+  const movies = await storage.readAll();
+  const index = movies.findIndex((item) => item.id === id);
+  if (index === -1) {
+    throw new HttpError(404, "Movie not found");
+  }
+
+  const body = await parseBody(req);
+  const { errors, data } = validateMovie(body, { partial: true });
+  throwIfInvalid(errors);
+
+  movies[index] = {
+    ...movies[index],
+    ...data,
+    updatedAt: new Date().toISOString(),
+  };
+  await storage.writeAll(movies);
+
+  sendJson(res, 200, { data: movies[index] });
+}
+
+module.exports = { info, list, getOne, create, replace, update };

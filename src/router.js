@@ -6,7 +6,14 @@ const routes = [
     pattern: /^\/api\/movies$/,
     methods: { GET: handlers.list, POST: handlers.create },
   },
-  { pattern: /^\/api\/movies\/([^/]+)$/, methods: { GET: handlers.getOne } },
+  {
+    pattern: /^\/api\/movies\/([^/]+)$/,
+    methods: {
+      GET: handlers.getOne,
+      PUT: handlers.replace,
+      PATCH: handlers.update,
+    },
+  },
 ];
 
 function findRoute(method, pathname) {
