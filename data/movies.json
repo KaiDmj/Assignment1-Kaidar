@@ -1,0 +1,47 @@
+[
+  {
+    "id": "1e1d6769-687e-4108-a7d7-d820daeddbb6",
+    "title": "Inception",
+    "genre": "Sci-Fi",
+    "year": 2010,
+    "rating": 8.8,
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "ab26590a-9889-431f-9bd2-7ff4e2c9933b",
+    "title": "The Matrix",
+    "genre": "Sci-Fi",
+    "year": 1999,
+    "rating": 8.7,
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "5c0a9f3e-2b71-4d8a-9c64-1e7f3a0b52d1",
+    "title": "Titanic",
+    "genre": "Drama",
+    "year": 1997,
+    "rating": 7.9,
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "9d4e7b12-6a35-4c0f-8e21-b3f5c7a19d46",
+    "title": "Parasite",
+    "genre": "Drama",
+    "year": 2019,
+    "rating": 8.5,
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "c7f2a8d4-3e19-4b65-a0d7-52e9b1c6f3a8",
+    "title": "The Godfather",
+    "genre": "Crime",
+    "year": 1972,
+    "rating": 9.2,
+    "createdAt": "2026-12-10T10:00:00.000Z",
+    "updatedAt": "2026-12-10T10:00:00.000Z"
+  }
+]
