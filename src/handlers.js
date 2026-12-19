@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const storage = require("./storage");
-const { sendJson, parseBody } = require("./utils");
+const { validateMovie } = require("./validate");
+const { HttpError, sendJson, parseBody } = require("./utils");
 
 const STUDENT = {
   fullName: "YOUR FULL NAME",
@@ -55,15 +56,16 @@ async function getOne(req, res, { id }) {
 
 async function create(req, res) {
   const body = await parseBody(req);
-  const { title, genre, year, rating } = body;
+  const { errors, data } = validateMovie(body);
+
+  if (errors.length > 0) {
+    throw new HttpError(400, "Validation failed", errors);
+  }
 
   const now = new Date().toISOString();
   const movie = {
     id: crypto.randomUUID(),
-    title,
-    genre,
-    year,
-    rating,
+    ...data,
     createdAt: now,
     updatedAt: now,
   };
