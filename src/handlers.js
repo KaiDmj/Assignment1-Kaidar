@@ -1,9 +1,10 @@
+const crypto = require("crypto");
 const storage = require("./storage");
-const { sendJson } = require("./utils");
+const { sendJson, parseBody } = require("./utils");
 
 const STUDENT = {
-  fullName: "Kaidar Demezhan",
-  group: "SE-2533",
+  fullName: "YOUR FULL NAME",
+  group: "YOUR GROUP",
   variant: 2,
 };
 
@@ -52,4 +53,26 @@ async function getOne(req, res, { id }) {
   sendJson(res, 200, { data: movie });
 }
 
-module.exports = { info, list, getOne };
+async function create(req, res) {
+  const body = await parseBody(req);
+  const { title, genre, year, rating } = body;
+
+  const now = new Date().toISOString();
+  const movie = {
+    id: crypto.randomUUID(),
+    title,
+    genre,
+    year,
+    rating,
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  const movies = await storage.readAll();
+  movies.push(movie);
+  await storage.writeAll(movies);
+
+  sendJson(res, 201, { data: movie }, { Location: `/api/movies/${movie.id}` });
+}
+
+module.exports = { info, list, getOne, create };

@@ -2,7 +2,10 @@ const handlers = require("./handlers");
 
 const routes = [
   { pattern: /^\/$/, methods: { GET: handlers.info } },
-  { pattern: /^\/api\/movies$/, methods: { GET: handlers.list } },
+  {
+    pattern: /^\/api\/movies$/,
+    methods: { GET: handlers.list, POST: handlers.create },
+  },
   { pattern: /^\/api\/movies\/([^/]+)$/, methods: { GET: handlers.getOne } },
 ];
 

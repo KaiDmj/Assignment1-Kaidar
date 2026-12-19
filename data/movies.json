@@ -43,5 +43,14 @@
     "rating": 9.2,
     "createdAt": "2026-12-10T10:00:00.000Z",
     "updatedAt": "2026-12-10T10:00:00.000Z"
+  },
+  {
+    "id": "df2cfa4e-a7c5-4b68-a936-f57ad8d2214c",
+    "title": "Avatar",
+    "genre": "Sci-Fi",
+    "year": 2009,
+    "rating": 7.9,
+    "createdAt": "2026-12-19T18:21:40.545Z",
+    "updatedAt": "2026-12-19T18:21:40.545Z"
   }
 ]

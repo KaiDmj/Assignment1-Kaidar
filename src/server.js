@@ -1,5 +1,5 @@
 const http = require("http");
-const { sendJson } = require("./utils");
+const { HttpError, sendJson } = require("./utils");
 const { findRoute } = require("./router");
 
 const PORT = process.env.PORT || 3000;
@@ -37,6 +37,11 @@ const server = http.createServer(async (req, res) => {
 
     await route.handler(req, res, { id: route.id, url });
   } catch (err) {
+    if (err instanceof HttpError) {
+      const error = { status: err.status, message: err.message };
+      if (err.details) error.details = err.details;
+      return sendJson(res, err.status, { error });
+    }
     console.error(err);
     sendJson(res, 500, {
       error: { status: 500, message: "Internal server error" },
