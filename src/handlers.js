@@ -1,11 +1,11 @@
 const crypto = require("crypto");
 const storage = require("./storage");
 const { validateMovie } = require("./validate");
-const { HttpError, sendJson, parseBody } = require("./utils");
+const { HttpError, sendJson, sendNoContent, parseBody } = require("./utils");
 
 const STUDENT = {
-  fullName: "Kaidar Demeazhan",
-  group: "SE-2533",
+  fullName: "YOUR FULL NAME",
+  group: "YOUR GROUP",
   variant: 2,
 };
 
@@ -122,4 +122,17 @@ async function update(req, res, { id }) {
   sendJson(res, 200, { data: movies[index] });
 }
 
-module.exports = { info, list, getOne, create, replace, update };
+async function remove(req, res, { id }) {
+  const movies = await storage.readAll();
+  const index = movies.findIndex((item) => item.id === id);
+  if (index === -1) {
+    throw new HttpError(404, "Movie not found");
+  }
+
+  movies.splice(index, 1);
+  await storage.writeAll(movies);
+
+  sendNoContent(res);
+}
+
+module.exports = { info, list, getOne, create, replace, update, remove };

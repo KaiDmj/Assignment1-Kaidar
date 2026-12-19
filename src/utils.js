@@ -18,6 +18,11 @@ function sendJson(res, status, body, headers = {}) {
   res.end(JSON.stringify(body));
 }
 
+function sendNoContent(res) {
+  res.writeHead(204);
+  res.end();
+}
+
 function readRawBody(req) {
   return new Promise((resolve, reject) => {
     let raw = "";
@@ -46,4 +51,4 @@ async function parseBody(req) {
   return body;
 }
 
-module.exports = { HttpError, sendJson, parseBody };
+module.exports = { HttpError, sendJson, sendNoContent, parseBody };

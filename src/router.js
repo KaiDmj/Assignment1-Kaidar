@@ -12,6 +12,7 @@ const routes = [
       GET: handlers.getOne,
       PUT: handlers.replace,
       PATCH: handlers.update,
+      DELETE: handlers.remove,
     },
   },
 ];

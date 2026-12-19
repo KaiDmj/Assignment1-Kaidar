@@ -17,7 +17,7 @@ const server = http.createServer(async (req, res) => {
   });
 
   try {
-    const url = new URL(req.url, "http://localhost");
+    const url = new URL(`http://localhost${req.url}`);
     const route = findRoute(req.method, url.pathname);
 
     if (!route) {
@@ -37,6 +37,9 @@ const server = http.createServer(async (req, res) => {
 
     await route.handler(req, res, { id: route.id, url });
   } catch (err) {
+    if (res.headersSent) {
+      return res.end();
+    }
     if (err instanceof HttpError) {
       const error = { status: err.status, message: err.message };
       if (err.details) error.details = err.details;
